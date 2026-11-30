@@ -4,9 +4,9 @@ $username = "root";
 $password = "";
 $database = "petshop";
 
-$conn = new mysqli($host, $username, $password, $database);
+$connect = new mysqli($host, $username, $password, $database);
 
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
+if ($connect->connect_error) {
+    die("Connection failed: " . $connect->connect_error);
 }
 ?>
