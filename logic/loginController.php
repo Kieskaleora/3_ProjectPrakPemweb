@@ -1,5 +1,5 @@
 <?php
-include("../config/connection.php");
+require_once __DIR__ . '/../config/connection.php';
 session_start();
 
 $usn  = trim($_POST['usn'] ?? '');
@@ -10,7 +10,7 @@ if ($usn === '' || $pass === '') {
     exit;
 }
 
-$stmt = $connect->prepare("SELECT id, username, password, role FROM admin WHERE username = ?");
+$stmt = $connect->prepare("SELECT user_id, username, password, role FROM users WHERE username = ?");
 $stmt->bind_param("s", $usn);
 $stmt->execute();
 $result = $stmt->get_result();
@@ -20,7 +20,7 @@ $stmt->close();
 if ($data && password_verify($pass, $data['password'])) {
     $_SESSION['usn']  = $data['username'];
     $_SESSION['role'] = $data['role'];
-    $_SESSION['id']   = $data['id'];
+    $_SESSION['id']   = $data['user_id'];
 
     if (isset($_POST['remember'])) {
         setcookie('remember_usn', $usn, time() + (86400 * 8), '/');
@@ -29,9 +29,9 @@ if ($data && password_verify($pass, $data['password'])) {
     }
 
     if ($data['role'] === 'admin') {
-        header("location: ../index.php");
+        header("location: ../admin/dashboard.php");
     } else {
-        header("location: ../dashboardUser.php");
+        header("location: ../user/homepage.php");
     }
     exit;
 } else {

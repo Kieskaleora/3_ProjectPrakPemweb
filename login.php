@@ -7,30 +7,49 @@ include 'config/connection.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" hrewf="style.css">
     <title>Login Page</title>
 </head>
 <body>
-    <?php
-    if (isset($_GET['pesan'])) {
-        $p = $_GET['pesan'];
-        if ($p == 'gagal')         echo '<h3>Login Gagal</h3>';
-        if ($p == 'logout')        echo '<h3>Berhasil Logout</h3>';
-        if ($p == 'regisberhasil') echo '<h3>Registrasi berhasil, silakan login</h3>';
-    }
-    ?>
-    <h1>Login</h1>
-    <form action="logic/loginController.php" method="POST">
-        <label for="usn">Username :</label>
-        <input type="text" name="usn" id="usn" placeholder="Masukan Username"
-               value="<?= htmlspecialchars($_COOKIE['remember_usn'] ?? '', ENT_QUOTES) ?>" required><br><br>
+    <div class="loginContainer">
+        <h2>Welcome</h2>
+        <p class="subtitle">Please login to your account</p>
 
-        <label for="pass">Password :</label>
-        <input type="password" name="pass" id="pass" placeholder="Masukan Password" required><br><br>
+        <?php
+        if (isset($_GET['pesan'])) {
+            $pass = $_GET['pesan'];
+            if ($pass == 'gagal') {
+                echo '<div class="alert alert-danger">Username or password is incorrect.</div>';
+            } elseif ($pass == 'logout') {
+                echo '<div class="alert alert-info">You have been successfully logged out.</div>';
+            } elseif ($pass == 'regisberhasil') {
+                echo '<div class="alert alert-success">Registration successful, please login.</div>';
+            }
+        }
+        ?>
 
-        <input type="checkbox" name="remember" value="yes"> Remember me<br><br>
-        <button type="submit">Login</button>
-    </form>
+        <form action="logic/loginController.php" method="POST">
+            <div class="input-group">
+                <label for="usn">Username</label>
+                <input type="text" name="usn" id="usn" placeholder="Enter Username"
+                    value="<?= htmlspecialchars($_COOKIE['remember_usn'] ?? '', ENT_QUOTES) ?>" required>
+            </div>
 
-    <p>Belum Punya Akun? <a href="register.php">Registrasi</a></p>
+            <div class="input-group">
+                <label for="pass">Password</label>
+                <input type="password" name="pass" id="pass" placeholder="Enter Password" required>
+            </div>
+
+            <div class="remember-group">
+                <input type="checkbox" name="remember" id="remember" value="yes" 
+                    <?= isset($_COOKIE['remember_usn']) ? 'checked' : '' ?>>
+                <label for="remember">Remember me</label>
+            </div>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p class="register-link">Belum punya akun? <a href="register.php">Registrasi</a></p>
+    </div>
 </body>
 </html>
