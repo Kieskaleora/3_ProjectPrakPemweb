@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '/../config/connection.php';
 session_start();
+require_once __DIR__ . '/../config/connection.php';
 
 $usn  = trim($_POST['usn'] ?? '');
 $pass = $_POST['pass'] ?? '';
@@ -10,7 +10,7 @@ if ($usn === '' || $pass === '') {
     exit;
 }
 
-$stmt = $connect->prepare("SELECT user_id, username, password, role FROM users WHERE username = ?");
+$stmt = $connect->prepare("SELECT user_id, nama, username, password, role, foto_profil FROM users WHERE username = ?");
 $stmt->bind_param("s", $usn);
 $stmt->execute();
 $result = $stmt->get_result();
@@ -18,9 +18,12 @@ $data   = $result->fetch_assoc();
 $stmt->close();
 
 if ($data && password_verify($pass, $data['password'])) {
+    session_regenerate_id(true);
     $_SESSION['usn']  = $data['username'];
+    $_SESSION['nama'] = $data['nama'];
     $_SESSION['role'] = $data['role'];
     $_SESSION['id']   = $data['user_id'];
+    $_SESSION['foto'] = $data['foto_profil'];
 
     if (isset($_POST['remember'])) {
         setcookie('remember_usn', $usn, time() + (86400 * 8), '/');

@@ -1,12 +1,18 @@
-/* LOGIN */
-* {
-    margin: 0;
-    padding: 0;
+/* GLOBAL */
+*,
+*::before,
+*::after {
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* LOGIN & REGISTER */
+body.auth-page {
+    margin: 0;
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -18,7 +24,7 @@ body {
 .loginContainer {
     background: #ffffff;
     width: 100%;
-    max-width: 400px;
+    max-width: 420px;
     padding: 36px 32px;
     border-radius: 12px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
@@ -28,17 +34,17 @@ body {
     text-align: center;
     color: #102a43;
     font-size: 24px;
-    margin-bottom: 6px;
+    margin: 0 0 6px;
 }
 
-.subtitle {
+.loginContainer .subtitle {
     text-align: center;
     color: #627d98;
     font-size: 14px;
-    margin-bottom: 24px;
+    margin: 0 0 24px;
 }
 
-.alert {
+.loginContainer .alert {
     padding: 12px 14px;
     border-radius: 8px;
     font-size: 13.5px;
@@ -47,29 +53,29 @@ body {
     font-weight: 500;
 }
 
-.alert-danger {
+.loginContainer .alert-danger {
     background-color: #ffe3e3;
     color: #c92a2a;
     border: 1px solid #ffa8a8;
 }
 
-.alert-success {
+.loginContainer .alert-success {
     background-color: #d3f9d8;
     color: #2b8a3e;
     border: 1px solid #8ce99a;
 }
 
-.alert-info {
+.loginContainer .alert-info {
     background-color: #d0ebff;
     color: #1864ab;
     border: 1px solid #74c0fc;
 }
 
-.input-group {
+.loginContainer .input-group {
     margin-bottom: 18px;
 }
 
-.input-group label {
+.loginContainer .input-group label {
     display: block;
     margin-bottom: 6px;
     color: #334e68;
@@ -77,165 +83,25 @@ body {
     font-weight: 600;
 }
 
-.input-group input {
+.loginContainer .input-group input,
+.loginContainer .input-group textarea {
     width: 100%;
     padding: 11px 14px;
     border: 1.5px solid #bcccdc;
     border-radius: 8px;
     font-size: 14px;
+    font-family: inherit;
     color: #102a43;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.input-group input:focus {
-    outline: none;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+.loginContainer .input-group textarea {
+    min-height: 80px;
+    resize: vertical;
 }
 
-.remember-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 22px;
-}
-
-.remember-group input[type="checkbox"] {
-    width: 16px;
-    height: 16px;
-    accent-color: #2563eb;
-    cursor: pointer;
-}
-
-.remember-group label {
-    font-size: 14px;
-    color: #486581;
-    cursor: pointer;
-}
-
-button[type="submit"] {
-    width: 100%;
-    padding: 12px;
-    background-color: #2563eb;
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s, transform 0.1s;
-}
-
-button[type="submit"]:hover {
-    background-color: #1d4ed8;
-}
-
-button[type="submit"]:active {
-    transform: scale(0.99);
-}
-
-.register-link {
-    text-align: center;
-    margin-top: 22px;
-    font-size: 14px;
-    color: #627d98;
-}
-
-.register-link a {
-    color: #2563eb;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.register-link a:hover {
-    text-decoration: underline;
-}
-
-/* REGISTER */
-
-body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
-    padding: 20px;
-}
-
-.registerContainer {
-    background: #ffffff;
-    width: 100%;
-    max-width: 400px;
-    padding: 36px 32px;
-    border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-}
-
-.registerContainer h2,
-.authContainer h2 {
-    text-align: center;
-    color: #102a43;
-    font-size: 24px;
-    margin-bottom: 6px;
-}
-
-.subtitle {
-    text-align: center;
-    color: #627d98;
-    font-size: 14px;
-    margin-bottom: 24px;
-}
-
-.alert {
-    padding: 12px 14px;
-    border-radius: 8px;
-    font-size: 13.5px;
-    margin-bottom: 20px;
-    text-align: center;
-    font-weight: 500;
-}
-
-.alert-danger {
-    background-color: #ffe3e3;
-    color: #c92a2a;
-    border: 1px solid #ffa8a8;
-}
-
-.alert-success {
-    background-color: #d3f9d8;
-    color: #2b8a3e;
-    border: 1px solid #8ce99a;
-}
-
-.alert-info {
-    background-color: #d0ebff;
-    color: #1864ab;
-    border: 1px solid #74c0fc;
-}
-
-.input-group {
-    margin-bottom: 18px;
-}
-
-.input-group label {
-    display: block;
-    margin-bottom: 6px;
-    color: #334e68;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.input-group input {
-    width: 100%;
-    padding: 11px 14px;
-    border: 1.5px solid #bcccdc;
-    border-radius: 8px;
-    font-size: 14px;
-    color: #102a43;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.input-group input:focus {
+.loginContainer .input-group input:focus,
+.loginContainer .input-group textarea:focus {
     outline: none;
     border-color: #3b82f6;
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
@@ -262,7 +128,7 @@ body {
 }
 
 /* Tombol Submit */
-button[type="submit"] {
+.loginContainer button[type="submit"] {
     width: 100%;
     padding: 12px;
     margin-top: 4px;
@@ -276,31 +142,350 @@ button[type="submit"] {
     transition: background-color 0.2s, transform 0.1s;
 }
 
-button[type="submit"]:hover {
+.loginContainer button[type="submit"]:hover {
     background-color: #1d4ed8;
 }
 
-button[type="submit"]:active {
+.loginContainer button[type="submit"]:active {
     transform: scale(0.99);
 }
 
 /* Link Navigasi Login / Register */
-.register-link,
-.auth-link {
+.register-link {
     text-align: center;
     margin-top: 22px;
     font-size: 14px;
     color: #627d98;
 }
 
-.register-link a,
-.auth-link a {
+.register-link a {
     color: #2563eb;
     text-decoration: none;
     font-weight: 600;
 }
 
-.register-link a:hover,
-.auth-link a:hover {
+.register-link a:hover {
     text-decoration: underline;
+}
+
+/* Pesan error validasi JavaScript */
+.js-error {
+    color: #c92a2a;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.js-error:empty {
+    display: none;
+}
+
+/* HALAMAN APLIKASI */
+body.app-page {
+    background-color: #f0f4f8;
+    color: #102a43;
+    min-height: 100vh;
+}
+
+.page-wrapper {
+    padding-top: 28px;
+    padding-bottom: 48px;
+}
+
+.page-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.page-title h3 {
+    margin: 0;
+    font-weight: 700;
+}
+
+/* Hero homepage */
+.hero {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 40px 32px;
+    margin-bottom: 32px;
+}
+
+.hero p {
+    color: #dbeafe;
+}
+
+/* Kartu umum (produk, post, statistik) */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s;
+}
+
+.product-card:hover,
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.product-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px 12px 0 0;
+}
+
+.product-img-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 190px;
+    font-size: 56px;
+    background-color: #e0e7ff;
+    border-radius: 12px 12px 0 0;
+}
+
+.product-detail-img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.thumb-admin {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.harga {
+    color: #2563eb;
+    font-weight: 700;
+}
+
+/* Statistik dashboard */
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+}
+
+.stat-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    font-size: 26px;
+    background-color: #dbeafe;
+}
+
+.stat-card h4 {
+    margin: 0;
+    font-weight: 700;
+}
+
+/* Total harga checkout */
+.total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    background-color: #eff6ff;
+    border: 1px dashed #93c5fd;
+    margin-bottom: 16px;
+}
+
+.total-box strong {
+    font-size: 20px;
+    color: #2563eb;
+}
+
+/* Komunitas */
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.avatar-sm {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+    background-color: #64748b;
+}
+
+.post-img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.post-body {
+    white-space: pre-line;
+}
+
+.comment-list {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 12px;
+    margin-top: 12px;
+}
+
+.comment-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.comment-bubble {
+    background-color: #f1f5f9;
+    border-radius: 12px;
+    padding: 8px 12px;
+    transition: background-color 0.3s;
+}
+
+.form-komentar {
+    display: flex;
+    gap: 8px;
+}
+
+.comment-actions {
+    display: flex;
+    gap: 12px;
+    padding-left: 12px;
+    font-size: 12px;
+}
+
+.comment-actions .btn-link {
+    font-size: 12px;
+    text-decoration: none;
+}
+
+/* Logo */
+.brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top;
+    border: 2px solid #e2e8f0;
+}
+
+.auth-logo {
+    display: block;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top;
+    border: 3px solid #dbeafe;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Foto profil */
+.avatar-img {
+    object-fit: cover;
+    padding: 0;
+}
+
+.avatar-lg {
+    width: 96px;
+    height: 96px;
+    font-size: 38px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Dashboard admin */
+.quick-action {
+    padding: 14px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    height: 100%;
+}
+
+.thumb-sm {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Tombol tema */
+.btn-tema {
+    transition: transform 0.2s;
+}
+
+.btn-tema:hover {
+    transform: rotate(-8deg) scale(1.05);
+}
+
+/* DARK MODE */
+body.dark-mode.app-page {
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+body.dark-mode .card {
+    background-color: #1e293b;
+    color: #e2e8f0;
+}
+
+body.dark-mode .text-muted {
+    color: #94a3b8 !important;
+}
+
+body.dark-mode .comment-bubble {
+    background-color: #334155;
+}
+
+body.dark-mode .comment-list {
+    border-top-color: #334155;
+}
+
+body.dark-mode .total-box {
+    background-color: #1e3a8a;
+    border-color: #3b82f6;
+}
+
+body.dark-mode .total-box strong,
+body.dark-mode .harga {
+    color: #93c5fd;
+}
+
+body.dark-mode .product-img-placeholder,
+body.dark-mode .stat-icon {
+    background-color: #334155;
 }

@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '/../config/connection.php';
 session_start();
+require_once __DIR__ . '/../config/connection.php';
 
 $usn     = trim($_POST['usn'] ?? '');
 $nama    = trim($_POST['nama'] ?? '');
@@ -16,6 +16,11 @@ if ($nama === '' || $usn === '' || $email === '' || $alamat === '' || $pass === 
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     header("location: ../register.php?pesan=email");
+    exit;
+}
+
+if (strlen($pass) < 6) {
+    header("location: ../register.php?pesan=pendek");
     exit;
 }
 
