@@ -14,14 +14,12 @@ if ($_SESSION['role'] !== 'admin') {
 include '../config/connection.php';
 $tema = (($_COOKIE['tema'] ?? '') === 'dark') ? 'dark' : 'light';
 
-// Statistik ringkas
 $totalProduk   = $connect->query("SELECT COUNT(*) AS total FROM products")->fetch_assoc()['total'];
 $totalKategori = $connect->query("SELECT COUNT(*) AS total FROM categories")->fetch_assoc()['total'];
 $totalUser     = $connect->query("SELECT COUNT(*) AS total FROM users WHERE role = 'user'")->fetch_assoc()['total'];
 $pesananBaru   = $connect->query("SELECT COUNT(*) AS total FROM orders WHERE status = 'menunggu_konfirmasi'")->fetch_assoc()['total'];
 $pendapatan    = $connect->query("SELECT COALESCE(SUM(total_harga), 0) AS total FROM orders WHERE status = 'selesai'")->fetch_assoc()['total'];
 
-// 5 pesanan terbaru (INNER JOIN orders, products, users)
 $sqlTerbaru = "SELECT o.order_id, o.jumlah, o.total_harga, o.status, o.tanggal_order, p.nama_produk, u.nama
                FROM orders o
                INNER JOIN products p ON o.product_id = p.product_id
@@ -30,10 +28,8 @@ $sqlTerbaru = "SELECT o.order_id, o.jumlah, o.total_harga, o.status, o.tanggal_o
                LIMIT 5";
 $pesananTerbaru = $connect->query($sqlTerbaru);
 
-// Produk dengan stok menipis
 $stokMenipis = $connect->query("SELECT product_id, nama_produk, stok FROM products WHERE stok <= 5 ORDER BY stok ASC");
 
-// 5 produk terlaris (INNER JOIN orders & products, pesanan batal tidak dihitung)
 $sqlTerlaris = "SELECT p.nama_produk, p.gambar, SUM(o.jumlah) AS terjual
                 FROM orders o
                 INNER JOIN products p ON o.product_id = p.product_id
@@ -43,7 +39,6 @@ $sqlTerlaris = "SELECT p.nama_produk, p.gambar, SUM(o.jumlah) AS terjual
                 LIMIT 5";
 $produkTerlaris = $connect->query($sqlTerlaris);
 
-// Ringkasan komunitas
 $totalPost     = $connect->query("SELECT COUNT(*) AS total FROM posts")->fetch_assoc()['total'];
 $totalKomentar = $connect->query("SELECT COUNT(*) AS total FROM comments")->fetch_assoc()['total'];
 
@@ -86,7 +81,6 @@ $badgeStatus = [
         }
         ?>
 
-        <!-- AKSI CEPAT (KONTROL TOKO) -->
         <div class="card card-body mb-4">
             <h5 class="mb-3">⚡ Aksi Cepat</h5>
             <div class="row g-2">

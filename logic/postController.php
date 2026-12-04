@@ -11,7 +11,6 @@ if (!isset($_SESSION['usn'])) {
 $aksi   = $_POST['aksi'] ?? 'tambah';
 $userId = $_SESSION['id'];
 
-// HAPUS POSTINGAN (hanya pemilik post atau admin)
 if ($aksi === 'hapus') {
     $postId = (int) ($_POST['post_id'] ?? 0);
 
@@ -26,7 +25,6 @@ if ($aksi === 'hapus') {
         exit;
     }
 
-    // Komentar ikut terhapus otomatis (FOREIGN KEY ... ON DELETE CASCADE)
     $stmt = $connect->prepare("DELETE FROM posts WHERE post_id = ?");
     $stmt->bind_param("i", $postId);
     $stmt->execute();
@@ -38,7 +36,6 @@ if ($aksi === 'hapus') {
     exit;
 }
 
-// TAMBAH POSTINGAN
 $judul = trim($_POST['judul'] ?? '');
 $isi   = trim($_POST['isi'] ?? '');
 
@@ -54,7 +51,6 @@ if ($foto === false) {
     exit;
 }
 
-// Simpan NULL jika tidak ada foto
 $foto = ($foto === '') ? null : $foto;
 
 $stmt = $connect->prepare("INSERT INTO posts (user_id, judul, isi, foto) VALUES (?, ?, ?, ?)");

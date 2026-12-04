@@ -11,9 +11,6 @@ if (!isset($_SESSION['usn'])) {
 $aksi   = $_POST['aksi'] ?? '';
 $userId = $_SESSION['id'];
 
-// =====================================================
-// GANTI PASSWORD
-// =====================================================
 if ($aksi === 'password') {
     $passLama = $_POST['pass_lama'] ?? '';
     $passBaru = $_POST['pass_baru'] ?? '';
@@ -56,9 +53,6 @@ if ($aksi === 'password') {
     exit;
 }
 
-// =====================================================
-// EDIT PROFIL (data diri, bio, foto profil)
-// =====================================================
 if ($aksi !== 'edit') {
     header("location: ../user/profile.php");
     exit;
@@ -80,7 +74,6 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
-// No HP opsional, jika diisi hanya boleh angka (boleh diawali +), 8-15 digit
 if ($noHp !== '' && !preg_match('/^\+?[0-9]{8,15}$/', $noHp)) {
     header("location: ../user/profile.php?pesan=nohp");
     exit;
@@ -98,7 +91,6 @@ if ($fotoBaru === false) {
     exit;
 }
 
-// Ambil foto lama untuk dipakai lagi / dihapus jika diganti
 $stmt = $connect->prepare("SELECT foto_profil FROM users WHERE user_id = ?");
 $stmt->bind_param("i", $userId);
 $stmt->execute();
@@ -107,7 +99,6 @@ $stmt->close();
 
 $foto = ($fotoBaru === '') ? $lama['foto_profil'] : $fotoBaru;
 
-// Simpan NULL jika kolom opsional dikosongkan
 $noHp = ($noHp === '') ? null : $noHp;
 $bio  = ($bio === '') ? null : $bio;
 
@@ -116,12 +107,10 @@ $stmt->bind_param("ssssssi", $nama, $email, $noHp, $alamat, $bio, $foto, $userId
 $stmt->execute();
 $stmt->close();
 
-// Hapus file foto lama jika sudah diganti
 if ($fotoBaru !== '') {
     hapusGambar($lama['foto_profil']);
 }
 
-// Perbarui session agar navbar langsung berubah
 $_SESSION['nama'] = $nama;
 $_SESSION['foto'] = $foto;
 

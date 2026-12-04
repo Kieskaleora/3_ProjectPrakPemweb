@@ -11,7 +11,6 @@ $orderId     = (int) ($_POST['order_id'] ?? 0);
 $statusBaru  = $_POST['status'] ?? '';
 $statusValid = ['menunggu_konfirmasi', 'diproses', 'dikirim', 'selesai', 'dibatalkan'];
 
-// Halaman asal: dashboard atau halaman kelola pesanan
 $halaman = (($_POST['dari'] ?? '') === 'dashboard') ? '../admin/dashboard.php' : '../admin/kelola.pesanan.php';
 
 if (!in_array($statusBaru, $statusValid)) {
@@ -33,7 +32,6 @@ if (!$order) {
     exit;
 }
 
-// Pesanan yang sudah selesai / dibatalkan bersifat final
 if ($order['status'] === 'selesai' || $order['status'] === 'dibatalkan') {
     $connect->rollback();
     header("location: {$halaman}?pesan=final");
@@ -45,7 +43,6 @@ $stmt->bind_param("si", $statusBaru, $orderId);
 $stmt->execute();
 $stmt->close();
 
-// Jika dibatalkan, kembalikan stok produk
 if ($statusBaru === 'dibatalkan') {
     $stmt = $connect->prepare("UPDATE products SET stok = stok + ? WHERE product_id = ?");
     $stmt->bind_param("ii", $order['jumlah'], $order['product_id']);

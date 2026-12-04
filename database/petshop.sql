@@ -1,16 +1,8 @@
--- =====================================================
--- DATABASE PETSHOP & KOMUNITAS HEWAN
--- Import lewat phpMyAdmin (tab Import) atau:
--- mysql -u root < database/petshop.sql
--- =====================================================
 
 DROP DATABASE IF EXISTS petshop;
 CREATE DATABASE petshop CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE petshop;
 
--- -----------------------------------------------------
--- TABEL USERS
--- -----------------------------------------------------
 CREATE TABLE users (
     user_id     INT AUTO_INCREMENT PRIMARY KEY,
     nama        VARCHAR(100) NOT NULL,
@@ -25,17 +17,11 @@ CREATE TABLE users (
     created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- -----------------------------------------------------
--- TABEL CATEGORIES
--- -----------------------------------------------------
 CREATE TABLE categories (
     category_id    INT AUTO_INCREMENT PRIMARY KEY,
     nama_kategori  VARCHAR(100) NOT NULL UNIQUE
 ) ENGINE=InnoDB;
 
--- -----------------------------------------------------
--- TABEL PRODUCTS
--- -----------------------------------------------------
 CREATE TABLE products (
     product_id   INT AUTO_INCREMENT PRIMARY KEY,
     category_id  INT          NOT NULL,
@@ -50,9 +36,6 @@ CREATE TABLE products (
         ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- -----------------------------------------------------
--- TABEL ORDERS
--- -----------------------------------------------------
 CREATE TABLE orders (
     order_id       INT AUTO_INCREMENT PRIMARY KEY,
     user_id        INT NOT NULL,
@@ -70,9 +53,6 @@ CREATE TABLE orders (
         ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- -----------------------------------------------------
--- TABEL POSTS (KOMUNITAS)
--- -----------------------------------------------------
 CREATE TABLE posts (
     post_id     INT AUTO_INCREMENT PRIMARY KEY,
     user_id     INT          NOT NULL,
@@ -85,9 +65,6 @@ CREATE TABLE posts (
         ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- -----------------------------------------------------
--- TABEL COMMENTS (KOMUNITAS)
--- -----------------------------------------------------
 CREATE TABLE comments (
     comment_id    INT AUTO_INCREMENT PRIMARY KEY,
     post_id       INT  NOT NULL,
@@ -103,11 +80,6 @@ CREATE TABLE comments (
         ON UPDATE CASCADE ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- =====================================================
--- DATA AWAL
--- Akun admin  : admin / admin123
--- Akun user   : budi  / user123
--- =====================================================
 INSERT INTO users (nama, username, password, email, alamat, role) VALUES
 ('Administrator', 'admin', '$2y$10$EQq.i8EyczmpTuf8aH2ey.rdguCjvwEbViVgC2v7O8WL00QYCn6wC', 'admin@petshop.test', 'Jl. SWK 104, Yogyakarta', 'admin'),
 ('Budi Santoso',  'budi',  '$2y$10$u5oRlAWWsFUQPBFN51O5lO3ojcS/pTJEayIt.EFxj9wVrdmpwVOjy', 'budi@petshop.test',  'Jl. Babarsari No. 2, Sleman', 'user');

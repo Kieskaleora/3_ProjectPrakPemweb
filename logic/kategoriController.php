@@ -11,11 +11,7 @@ $aksi         = $_POST['aksi'] ?? '';
 $categoryId   = (int) ($_POST['category_id'] ?? 0);
 $namaKategori = trim($_POST['nama_kategori'] ?? '');
 
-// =====================================================
-// HAPUS KATEGORI
-// =====================================================
 if ($aksi === 'hapus') {
-    // Kategori yang masih dipakai produk tidak boleh dihapus
     $stmt = $connect->prepare("SELECT product_id FROM products WHERE category_id = ? LIMIT 1");
     $stmt->bind_param("i", $categoryId);
     $stmt->execute();
@@ -37,9 +33,6 @@ if ($aksi === 'hapus') {
     exit;
 }
 
-// =====================================================
-// TAMBAH & EDIT KATEGORI
-// =====================================================
 if ($aksi !== 'tambah' && $aksi !== 'edit') {
     header("location: ../admin/kelola.kategori.php");
     exit;
@@ -52,7 +45,6 @@ if ($namaKategori === '') {
     exit;
 }
 
-// Cek nama kategori kembar (selain dirinya sendiri saat edit)
 $stmt = $connect->prepare("SELECT category_id FROM categories WHERE nama_kategori = ? AND category_id <> ?");
 $stmt->bind_param("si", $namaKategori, $categoryId);
 $stmt->execute();

@@ -1,7 +1,6 @@
 <?php
 session_start();
 
-// Jika sudah login, langsung arahkan sesuai role
 if (isset($_SESSION['usn'])) {
     if ($_SESSION['role'] === 'admin') {
         header("location: admin/dashboard.php");

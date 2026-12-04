@@ -22,13 +22,11 @@ $badgeStatus = [
     'dibatalkan'          => ['danger', 'Dibatalkan'],
 ];
 
-// Filter status (hanya menerima status yang terdaftar)
 $filter = $_GET['status'] ?? '';
 if (!array_key_exists($filter, $badgeStatus)) {
     $filter = '';
 }
 
-// Pesanan masuk: INNER JOIN orders, products, users
 $stmt = $connect->prepare("SELECT o.order_id, o.jumlah, o.total_harga, o.status, o.tanggal_order,
                                   p.nama_produk, u.nama, u.alamat
                            FROM orders o

@@ -11,7 +11,6 @@ if ($_SESSION['role'] !== 'admin') {
     exit;
 }
 
-# menampilkan semua produk yang ada di database
 include '../config/connection.php';
 $tema = (($_COOKIE['tema'] ?? '') === 'dark') ? 'dark' : 'light';
 

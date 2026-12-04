@@ -1,7 +1,6 @@
 <?php
 session_start();
 
-// Jika sudah login, tidak perlu registrasi lagi
 if (isset($_SESSION['usn'])) {
     header("location: index.php");
     exit;

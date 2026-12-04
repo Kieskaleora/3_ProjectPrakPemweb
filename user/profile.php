@@ -17,7 +17,6 @@ $stmt->execute();
 $user = $stmt->get_result()->fetch_assoc();
 $stmt->close();
 
-// Ringkasan aktivitas user
 $stmt = $connect->prepare("SELECT COUNT(*) AS total, COALESCE(SUM(total_harga), 0) AS belanja FROM orders WHERE user_id = ? AND status <> 'dibatalkan'");
 $stmt->bind_param("i", $userId);
 $stmt->execute();
@@ -141,7 +140,6 @@ $stmt->close();
                     </table>
                 </div>
 
-                <!-- FORM EDIT PROFIL -->
                 <div class="card card-body mb-4">
                     <h5 class="mb-3">Edit Profil</h5>
                     <form action="../logic/profilController.php" method="POST" enctype="multipart/form-data" id="formProfil">
@@ -180,7 +178,6 @@ $stmt->close();
                     </form>
                 </div>
 
-                <!-- FORM GANTI PASSWORD -->
                 <div class="card card-body">
                     <h5 class="mb-3">Ganti Password</h5>
                     <form action="../logic/profilController.php" method="POST" id="formPassword">

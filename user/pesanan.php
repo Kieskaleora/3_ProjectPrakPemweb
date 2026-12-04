@@ -9,7 +9,6 @@ if (!isset($_SESSION['usn'])) {
 include '../config/connection.php';
 $tema = (($_COOKIE['tema'] ?? '') === 'dark') ? 'dark' : 'light';
 
-// Riwayat pesanan: INNER JOIN orders, products, users
 $stmt = $connect->prepare("SELECT o.order_id, o.jumlah, o.total_harga, o.status, o.tanggal_order,
                                   p.nama_produk, u.nama
                            FROM orders o
@@ -21,7 +20,6 @@ $stmt->bind_param("i", $_SESSION['id']);
 $stmt->execute();
 $pesanan = $stmt->get_result();
 
-// Warna badge & label tiap status
 $badgeStatus = [
     'menunggu_konfirmasi' => ['warning', 'Menunggu Konfirmasi'],
     'diproses'            => ['info', 'Diproses'],

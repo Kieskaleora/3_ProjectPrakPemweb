@@ -13,10 +13,8 @@ $kategori = (int) ($_GET['kategori'] ?? 0);
 $cari     = trim($_GET['cari'] ?? '');
 $likeCari = '%' . $cari . '%';
 
-// Daftar kategori untuk dropdown filter
 $daftarKategori = $connect->query("SELECT category_id, nama_kategori FROM categories ORDER BY nama_kategori ASC");
 
-// Katalog produk: INNER JOIN products & categories + filter kategori + pencarian
 $stmt = $connect->prepare("SELECT p.product_id, p.nama_produk, p.deskripsi, p.harga, p.stok, p.gambar, c.nama_kategori
                            FROM products p
                            INNER JOIN categories c ON p.category_id = c.category_id

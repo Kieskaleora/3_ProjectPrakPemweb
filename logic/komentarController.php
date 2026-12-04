@@ -10,9 +10,6 @@ if (!isset($_SESSION['usn'])) {
 $aksi   = $_POST['aksi'] ?? 'tambah';
 $userId = $_SESSION['id'];
 
-// =====================================================
-// EDIT & HAPUS KOMENTAR
-// =====================================================
 if ($aksi === 'edit' || $aksi === 'hapus') {
     $commentId = (int) ($_POST['comment_id'] ?? 0);
 
@@ -29,7 +26,6 @@ if ($aksi === 'edit' || $aksi === 'hapus') {
 
     $postId = $komentar['post_id'];
 
-    // HAPUS: hanya pemilik komentar atau admin
     if ($aksi === 'hapus') {
         if ($komentar['user_id'] != $userId && $_SESSION['role'] !== 'admin') {
             header("location: ../user/community.php?pesan=tidakberhak#post-$postId");
@@ -45,7 +41,6 @@ if ($aksi === 'edit' || $aksi === 'hapus') {
         exit;
     }
 
-    // EDIT: hanya pemilik komentar
     if ($komentar['user_id'] != $userId) {
         header("location: ../user/community.php?pesan=tidakberhak#post-$postId");
         exit;
@@ -67,9 +62,6 @@ if ($aksi === 'edit' || $aksi === 'hapus') {
     exit;
 }
 
-// =====================================================
-// TAMBAH KOMENTAR
-// =====================================================
 $postId      = (int) ($_POST['post_id'] ?? 0);
 $isiKomentar = trim($_POST['isi_komentar'] ?? '');
 
@@ -78,7 +70,6 @@ if ($isiKomentar === '') {
     exit;
 }
 
-// Pastikan postingan yang dikomentari memang ada
 $stmt = $connect->prepare("SELECT post_id FROM posts WHERE post_id = ?");
 $stmt->bind_param("i", $postId);
 $stmt->execute();

@@ -14,7 +14,6 @@ if ($_SESSION['role'] !== 'admin') {
 include '../config/connection.php';
 $tema = (($_COOKIE['tema'] ?? '') === 'dark') ? 'dark' : 'light';
 
-// Mode edit: isi form dengan data kategori yang dipilih
 $editId   = (int) ($_GET['edit'] ?? 0);
 $editData = null;
 
@@ -26,7 +25,6 @@ if ($editId > 0) {
     $stmt->close();
 }
 
-// Daftar kategori + jumlah produk di tiap kategori
 $sql = "SELECT c.category_id, c.nama_kategori, COUNT(p.product_id) AS jumlah_produk
         FROM categories c
         LEFT JOIN products p ON c.category_id = p.category_id

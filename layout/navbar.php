@@ -1,6 +1,4 @@
 <?php
-// Navbar dipakai oleh semua halaman di folder user/ dan admin/
-// Variabel $tema sudah didefinisikan di halaman pemanggil
 $halaman = basename($_SERVER['PHP_SELF']);
 $isAdmin = ($_SESSION['role'] === 'admin');
 ?>

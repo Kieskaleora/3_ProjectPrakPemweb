@@ -1,14 +1,4 @@
 <?php
-// =====================================================
-// FUNGSI BANTU UPLOAD & HAPUS GAMBAR (folder uploads/)
-// =====================================================
-
-/*
- * Mengembalikan:
- * - nama file baru (string) jika upload berhasil
- * - ''    jika user tidak memilih file
- * - false jika file tidak valid / gagal diupload
- */
 function uploadGambar($file)
 {
     if ($file === null || $file['error'] === UPLOAD_ERR_NO_FILE) {
@@ -19,7 +9,6 @@ function uploadGambar($file)
         return false;
     }
 
-    // Maksimal 2 MB
     if ($file['size'] > 2 * 1024 * 1024) {
         return false;
     }
@@ -31,7 +20,6 @@ function uploadGambar($file)
         return false;
     }
 
-    // Pastikan isi file benar-benar gambar
     if (getimagesize($file['tmp_name']) === false) {
         return false;
     }

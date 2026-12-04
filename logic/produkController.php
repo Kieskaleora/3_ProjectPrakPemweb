@@ -10,9 +10,6 @@ if (!isset($_SESSION['usn']) || $_SESSION['role'] !== 'admin') {
 
 $aksi = $_POST['aksi'] ?? '';
 
-// =====================================================
-// HAPUS PRODUK
-// =====================================================
 if ($aksi === 'hapus') {
     $productId = (int) ($_POST['product_id'] ?? 0);
 
@@ -27,7 +24,6 @@ if ($aksi === 'hapus') {
         exit;
     }
 
-    // Produk yang sudah pernah dipesan tidak boleh dihapus (menjaga riwayat pesanan)
     $stmt = $connect->prepare("SELECT order_id FROM orders WHERE product_id = ? LIMIT 1");
     $stmt->bind_param("i", $productId);
     $stmt->execute();
@@ -51,9 +47,6 @@ if ($aksi === 'hapus') {
     exit;
 }
 
-// =====================================================
-// UPDATE STOK CEPAT (dari Dashboard Admin)
-// =====================================================
 if ($aksi === 'stok') {
     $productId = (int) ($_POST['product_id'] ?? 0);
     $stok      = (int) ($_POST['stok'] ?? -1);
@@ -72,9 +65,6 @@ if ($aksi === 'stok') {
     exit;
 }
 
-// =====================================================
-// TAMBAH & EDIT PRODUK (validasi input sama)
-// =====================================================
 if ($aksi !== 'tambah' && $aksi !== 'edit') {
     header("location: ../admin/kelola.produk.php");
     exit;
@@ -87,7 +77,6 @@ $deskripsi  = trim($_POST['deskripsi'] ?? '');
 $harga      = (int) ($_POST['harga'] ?? 0);
 $stok       = (int) ($_POST['stok'] ?? -1);
 
-// Halaman asal untuk redirect jika gagal
 $halamanForm = ($aksi === 'tambah') ? "../admin/tambah.produk.php" : "../admin/edit.produk.php?id=$productId";
 $pemisah     = ($aksi === 'tambah') ? '?' : '&';
 
@@ -96,7 +85,6 @@ if ($namaProduk === '' || $categoryId <= 0 || $deskripsi === '' || $harga <= 0 |
     exit;
 }
 
-// Pastikan kategori yang dipilih ada
 $stmt = $connect->prepare("SELECT category_id FROM categories WHERE category_id = ?");
 $stmt->bind_param("i", $categoryId);
 $stmt->execute();
@@ -128,7 +116,6 @@ if ($aksi === 'tambah') {
     exit;
 }
 
-// EDIT: ambil gambar lama dulu
 $stmt = $connect->prepare("SELECT gambar FROM products WHERE product_id = ?");
 $stmt->bind_param("i", $productId);
 $stmt->execute();
@@ -141,7 +128,6 @@ if (!$lama) {
     exit;
 }
 
-// Jika tidak upload gambar baru, pakai gambar lama
 $gambar = ($gambarBaru === '') ? $lama['gambar'] : $gambarBaru;
 
 $stmt = $connect->prepare("UPDATE products SET category_id = ?, nama_produk = ?, deskripsi = ?, harga = ?, stok = ?, gambar = ? WHERE product_id = ?");
@@ -149,7 +135,6 @@ $stmt->bind_param("issiisi", $categoryId, $namaProduk, $deskripsi, $harga, $stok
 $stmt->execute();
 $stmt->close();
 
-// Hapus file gambar lama jika sudah diganti
 if ($gambarBaru !== '') {
     hapusGambar($lama['gambar']);
 }

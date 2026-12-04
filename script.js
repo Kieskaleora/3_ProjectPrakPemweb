@@ -1,9 +1,5 @@
-// =====================================================
-// SCRIPT UTAMA PETSHOP
-// Diletakkan sebelum </body> di setiap halaman
-// =====================================================
 
-// Fungsi bantu: tampilkan pesan error di dalam form
+
 const tampilkanError = (form, pesan) => {
     const box = form.querySelector('.js-error');
     if (box) {
@@ -13,12 +9,8 @@ const tampilkanError = (form, pesan) => {
     }
 };
 
-// Format angka ke Rupiah
 const formatRupiah = (angka) => `Rp ${angka.toLocaleString('id-ID')}`;
 
-// -----------------------------------------------------
-// GANTI TEMA (LIGHT / DARK MODE)
-// -----------------------------------------------------
 const btnTema = document.querySelector('#btnTema');
 
 if (btnTema) {
@@ -28,16 +20,12 @@ if (btnTema) {
         const temaBaru = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
         document.documentElement.setAttribute('data-bs-theme', temaBaru);
 
-        // Simpan ke cookie agar dibaca PHP lewat $_COOKIE['tema'] (30 hari)
         document.cookie = `tema=${temaBaru}; path=/; max-age=${60 * 60 * 24 * 30}`;
 
         btnTema.innerHTML = temaBaru === 'dark' ? '☀️ Light' : '🌙 Dark';
     });
 }
 
-// -----------------------------------------------------
-// VALIDASI LOGIN
-// -----------------------------------------------------
 const formLogin = document.querySelector('#formLogin');
 
 if (formLogin) {
@@ -52,9 +40,6 @@ if (formLogin) {
     });
 }
 
-// -----------------------------------------------------
-// VALIDASI REGISTER
-// -----------------------------------------------------
 const formRegister = document.querySelector('#formRegister');
 
 if (formRegister) {
@@ -87,9 +72,6 @@ if (formRegister) {
     });
 }
 
-// -----------------------------------------------------
-// HITUNG TOTAL HARGA OTOMATIS (CHECKOUT)
-// -----------------------------------------------------
 const inputJumlah = document.querySelector('#jumlah');
 const totalHarga  = document.querySelector('#totalHarga');
 const formBeli    = document.querySelector('#formBeli');
@@ -127,9 +109,6 @@ if (inputJumlah && totalHarga && formBeli) {
     });
 }
 
-// -----------------------------------------------------
-// VALIDASI FORM POSTINGAN KOMUNITAS
-// -----------------------------------------------------
 const formPost = document.querySelector('#formPost');
 
 if (formPost) {
@@ -144,9 +123,6 @@ if (formPost) {
     });
 }
 
-// -----------------------------------------------------
-// VALIDASI FORM KOMENTAR (BISA BANYAK DI SATU HALAMAN)
-// -----------------------------------------------------
 document.querySelectorAll('.form-komentar').forEach((form) => {
     form.addEventListener('submit', (e) => {
         const isi = form.querySelector('input[name="isi_komentar"]');
@@ -162,9 +138,6 @@ document.querySelectorAll('.form-komentar').forEach((form) => {
     });
 });
 
-// -----------------------------------------------------
-// VALIDASI FORM PRODUK (TAMBAH & EDIT)
-// -----------------------------------------------------
 const formProduk = document.querySelector('#formProduk');
 
 if (formProduk) {
@@ -192,9 +165,6 @@ if (formProduk) {
     });
 }
 
-// -----------------------------------------------------
-// VALIDASI FORM KATEGORI
-// -----------------------------------------------------
 const formKategori = document.querySelector('#formKategori');
 
 if (formKategori) {
@@ -208,9 +178,6 @@ if (formKategori) {
     });
 }
 
-// -----------------------------------------------------
-// VALIDASI FORM EDIT PROFIL
-// -----------------------------------------------------
 const formProfil = document.querySelector('#formProfil');
 
 if (formProfil) {
@@ -240,9 +207,6 @@ if (formProfil) {
     });
 }
 
-// -----------------------------------------------------
-// VALIDASI FORM GANTI PASSWORD
-// -----------------------------------------------------
 const formPassword = document.querySelector('#formPassword');
 
 if (formPassword) {
@@ -268,9 +232,6 @@ if (formPassword) {
     });
 }
 
-// -----------------------------------------------------
-// KONFIRMASI SEBELUM HAPUS
-// -----------------------------------------------------
 document.querySelectorAll('.form-hapus').forEach((form) => {
     form.addEventListener('submit', (e) => {
         const pesan = form.dataset.konfirmasi || 'Yakin ingin menghapus data ini?';
@@ -281,9 +242,6 @@ document.querySelectorAll('.form-hapus').forEach((form) => {
     });
 });
 
-// -----------------------------------------------------
-// PREVIEW GAMBAR SEBELUM UPLOAD
-// -----------------------------------------------------
 document.querySelectorAll('.input-gambar').forEach((input) => {
     input.addEventListener('change', () => {
         const preview = document.querySelector(input.dataset.preview);

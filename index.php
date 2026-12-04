@@ -6,7 +6,6 @@ if (!isset($_SESSION['usn'])) {
     exit;
 }
 
-// Arahkan ke halaman utama sesuai role
 if ($_SESSION['role'] === 'admin') {
     header("location: admin/dashboard.php");
 } else {

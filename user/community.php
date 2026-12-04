@@ -13,12 +13,10 @@ $cari     = trim($_GET['cari'] ?? '');
 $tanggal  = trim($_GET['tanggal'] ?? '');
 $likeCari = '%' . $cari . '%';
 
-// Validasi format tanggal (YYYY-MM-DD) agar aman dipakai di query
 if ($tanggal !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
     $tanggal = '';
 }
 
-// Feed linimasa: INNER JOIN posts & users + pencarian kata kunci / tanggal
 $stmt = $connect->prepare("SELECT po.post_id, po.user_id, po.judul, po.isi, po.foto, po.created_at, u.nama, u.username, u.foto_profil
                            FROM posts po
                            INNER JOIN users u ON po.user_id = u.user_id
@@ -29,7 +27,6 @@ $stmt->bind_param("sssss", $cari, $likeCari, $likeCari, $tanggal, $tanggal);
 $stmt->execute();
 $posts = $stmt->get_result();
 
-// Statement komentar disiapkan sekali, dipakai berulang di setiap post
 $stmtKomentar = $connect->prepare("SELECT c.comment_id, c.user_id, c.isi_komentar, c.created_at, c.updated_at, u.nama, u.foto_profil
                                    FROM comments c
                                    INNER JOIN users u ON c.user_id = u.user_id
@@ -71,7 +68,6 @@ $stmtKomentar = $connect->prepare("SELECT c.comment_id, c.user_id, c.isi_komenta
                 }
                 ?>
 
-                <!-- FORM BUAT POSTINGAN -->
                 <div class="card card-body mb-4">
                     <h5 class="mb-3">Buat Postingan Baru</h5>
                     <form action="../logic/postController.php" method="POST" enctype="multipart/form-data" id="formPost">
@@ -93,7 +89,6 @@ $stmtKomentar = $connect->prepare("SELECT c.comment_id, c.user_id, c.isi_komenta
                     </form>
                 </div>
 
-                <!-- FORM PENCARIAN -->
                 <form action="community.php" method="GET" class="card card-body mb-4">
                     <div class="row g-2 align-items-end">
                         <div class="col-md-5">
@@ -111,7 +106,6 @@ $stmtKomentar = $connect->prepare("SELECT c.comment_id, c.user_id, c.isi_komenta
                     </div>
                 </form>
 
-                <!-- FEED LINIMASA -->
                 <?php if ($posts->num_rows > 0): ?>
                     <?php while ($post = $posts->fetch_assoc()): ?>
                     <div class="card card-body mb-4" id="post-<?= $post['post_id'] ?>">
@@ -142,7 +136,6 @@ $stmtKomentar = $connect->prepare("SELECT c.comment_id, c.user_id, c.isi_komenta
                             <img src="../uploads/<?= htmlspecialchars($post['foto']) ?>" class="post-img" alt="Foto postingan">
                         <?php endif; ?>
 
-                        <!-- KOMENTAR -->
                         <div class="comment-list">
                             <?php
                             $stmtKomentar->bind_param("i", $post['post_id']);
@@ -166,7 +159,6 @@ $stmtKomentar = $connect->prepare("SELECT c.comment_id, c.user_id, c.isi_komenta
                                         <div class="small post-body"><?= htmlspecialchars($kom['isi_komentar']) ?></div>
                                     </div>
 
-                                    <!-- AKSI KOMENTAR: edit (pemilik), hapus (pemilik / admin) -->
                                     <div class="comment-actions">
                                         <?php if ($kom['user_id'] == $_SESSION['id']): ?>
                                             <button type="button" class="btn btn-link btn-sm p-0" data-bs-toggle="collapse" data-bs-target="#edit-komentar-<?= $kom['comment_id'] ?>">Edit</button>

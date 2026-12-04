@@ -25,7 +25,6 @@ if (!$produk) {
     exit;
 }
 
-// Alamat user untuk ditampilkan sebagai alamat pengiriman
 $stmt = $connect->prepare("SELECT alamat FROM users WHERE user_id = ?");
 $stmt->bind_param("i", $_SESSION['id']);
 $stmt->execute();

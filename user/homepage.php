@@ -9,7 +9,6 @@ if (!isset($_SESSION['usn'])) {
 include '../config/connection.php';
 $tema = (($_COOKIE['tema'] ?? '') === 'dark') ? 'dark' : 'light';
 
-// 4 produk terbaru (INNER JOIN products & categories)
 $sqlProduk = "SELECT p.product_id, p.nama_produk, p.harga, p.stok, p.gambar, c.nama_kategori
               FROM products p
               INNER JOIN categories c ON p.category_id = c.category_id
@@ -17,7 +16,6 @@ $sqlProduk = "SELECT p.product_id, p.nama_produk, p.harga, p.stok, p.gambar, c.n
               LIMIT 4";
 $produkTerbaru = $connect->query($sqlProduk);
 
-// 3 postingan komunitas terbaru (INNER JOIN posts & users)
 $sqlPost = "SELECT po.post_id, po.judul, po.created_at, u.nama
             FROM posts po
             INNER JOIN users u ON po.user_id = u.user_id
